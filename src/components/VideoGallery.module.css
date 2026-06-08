@@ -2,153 +2,78 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100px;
-  color: var(--text-dim);
+  padding: 24px 12px;
+  color: var(--text3);
   font-size: 12px;
+  text-align: center;
 }
-
-.gallery {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  height: 100%;
-}
-
+.gallery { display: flex; flex-direction: column; height: 100%; }
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
+  padding: 10px 12px 8px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--text2);
   text-transform: uppercase;
-  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
 }
-
 .count {
-  background: var(--accent-dim);
+  background: var(--accent-bg);
   color: var(--accent);
-  border: 1px solid rgba(0,200,255,0.3);
   border-radius: 10px;
-  padding: 1px 7px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
 }
-
 .list {
   overflow-y: auto;
   flex: 1;
+  padding: 4px;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 4px;
+  gap: 2px;
 }
-
 .item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
+  gap: 8px;
+  padding: 6px 8px;
   border-radius: var(--radius);
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all var(--transition);
-  background: var(--bg-card);
+  transition: background 0.1s;
 }
-
-.item:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-bright);
-}
-
-.item.active {
-  background: var(--accent-dim);
-  border-color: var(--accent);
-}
-
-.item.dragOver {
-  border-color: var(--gold);
-  background: var(--gold-dim);
-}
-
+.item:hover { background: var(--bg3); }
+.item.active { background: var(--accent-bg); border-color: rgba(74,158,255,0.3); }
+.item.dragOver { border-color: var(--yellow); background: rgba(240,192,64,0.08); }
 .thumb {
   flex-shrink: 0;
-  width: 70px;
+  width: 56px;
   aspect-ratio: 16/9;
   border-radius: 3px;
   overflow: hidden;
+  background: #111;
   position: relative;
-  background: #000;
 }
-
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumbPlaceholder {
-  width: 100%;
-  height: 100%;
-  background: var(--bg-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 11px;
 }
-
-.segmentBadge {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  background: var(--accent);
-  color: #000;
-  border-radius: 2px;
-  font-size: 9px;
-  padding: 1px 3px;
-  line-height: 1;
+.segBadge {
+  position: absolute; top: 2px; right: 2px;
+  background: var(--green); color: #fff;
+  border-radius: 2px; font-size: 8px; padding: 0 3px;
 }
-
-.info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
+.info { flex: 1; min-width: 0; }
 .name {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 11px; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block;
 }
-
-.segment {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-}
-
-.dragHandle {
-  color: var(--text-dim);
-  font-size: 14px;
-  cursor: grab;
-  flex-shrink: 0;
-  padding: 0 2px;
-  opacity: 0.5;
-}
-
-.item:hover .dragHandle {
-  opacity: 1;
-}
+.seg { font-size: 10px; color: var(--accent); display: block; margin-top: 1px; }
+.drag { color: var(--text3); font-size: 12px; cursor: grab; flex-shrink: 0; }

@@ -2,40 +2,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
-  height: 44px;
-  background: var(--bg-surface);
+  padding: 0 16px;
+  height: 36px;
+  background: var(--bg2);
   border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
-
-.keys {
-  display: flex;
-  gap: 16px;
-  font-size: 11px;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-}
-
-.keys span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
+.keys { display: flex; gap: 16px; color: var(--text3); font-size: 11px; }
+.keys span { display: flex; align-items: center; gap: 4px; }
 kbd {
   display: inline-block;
-  padding: 1px 5px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-bright);
+  padding: 1px 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
   border-radius: 3px;
   font-size: 10px;
-  color: var(--gold);
-  font-family: var(--font-mono);
+  color: var(--text2);
 }
-
-.copy {
-  font-size: 11px;
-  color: var(--text-dim);
-  letter-spacing: 1px;
-}
+.copy { font-size: 11px; color: var(--text3); }

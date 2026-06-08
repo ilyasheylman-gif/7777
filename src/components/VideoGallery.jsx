@@ -1,92 +1,53 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import styles from './VideoGallery.module.css';
 
-export default function VideoGallery({ videos, currentIndex, setCurrentIndex, removeVideo, reorderVideos }) {
-  const [dragIndex, setDragIndex] = useState(null);
-  const [dragOverIndex, setDragOverIndex] = useState(null);
+function fmt(s) {
+  if (s == null) return '--:--';
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+  return [h, m, sec].map(n => String(n).padStart(2, '0')).join(':');
+}
 
-  const handleDragStart = (e, idx) => {
-    setDragIndex(idx);
-    e.dataTransfer.effectAllowed = 'move';
-  };
-
-  const handleDragOver = (e, idx) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-    setDragOverIndex(idx);
-  };
-
-  const handleDrop = (e, idx) => {
-    e.preventDefault();
-    if (dragIndex !== null && dragIndex !== idx) {
-      reorderVideos(dragIndex, idx);
-    }
-    setDragIndex(null);
-    setDragOverIndex(null);
-  };
-
-  const handleDragEnd = () => {
-    setDragIndex(null);
-    setDragOverIndex(null);
-  };
+export default function VideoGallery({ videos, currentIndex, setCurrentIndex, reorderVideos }) {
+  const [dragIdx, setDragIdx] = useState(null);
+  const [overIdx, setOverIdx] = useState(null);
 
   if (videos.length === 0) {
-    return (
-      <div className={styles.empty}>
-        <span>No videos loaded</span>
-      </div>
-    );
+    return <div className={styles.empty}>No videos loaded.<br />Press F to load files.</div>;
   }
 
   return (
     <div className={styles.gallery}>
       <div className={styles.header}>
-        <span>Registered Videos</span>
+        <span>Videos</span>
         <span className={styles.count}>{videos.length}</span>
       </div>
       <div className={styles.list}>
-        {videos.map((video, idx) => (
+        {videos.map((v, idx) => (
           <div
-            key={video.id}
-            className={`${styles.item} ${idx === currentIndex ? styles.active : ''} ${dragOverIndex === idx ? styles.dragOver : ''}`}
+            key={v.id}
+            className={`${styles.item} ${idx === currentIndex ? styles.active : ''} ${overIdx === idx ? styles.dragOver : ''}`}
             onClick={() => setCurrentIndex(idx)}
             draggable
-            onDragStart={e => handleDragStart(e, idx)}
-            onDragOver={e => handleDragOver(e, idx)}
-            onDrop={e => handleDrop(e, idx)}
-            onDragEnd={handleDragEnd}
+            onDragStart={e => { setDragIdx(idx); e.dataTransfer.effectAllowed = 'move'; }}
+            onDragOver={e => { e.preventDefault(); setOverIdx(idx); }}
+            onDrop={e => { e.preventDefault(); if (dragIdx !== null && dragIdx !== idx) reorderVideos(dragIdx, idx); setDragIdx(null); setOverIdx(null); }}
+            onDragEnd={() => { setDragIdx(null); setOverIdx(null); }}
           >
             <div className={styles.thumb}>
-              {video.thumbnailData
-                ? <img src={video.thumbnailData} alt={video.name} />
-                : <div className={styles.thumbPlaceholder}>
-                    <span>{idx + 1}</span>
-                  </div>
-              }
-              {video.inPoint != null && video.outPoint != null && (
-                <div className={styles.segmentBadge}>✂</div>
-              )}
+              {v.thumbnailData
+                ? <img src={v.thumbnailData} alt="" />
+                : <div className={styles.thumbPlaceholder}>{idx + 1}</div>}
+              {v.inPoint != null && v.outPoint != null && <div className={styles.segBadge}>✓</div>}
             </div>
             <div className={styles.info}>
-              <span className={styles.name} title={video.name}>{video.name}</span>
-              {video.inPoint != null && video.outPoint != null && (
-                <span className={styles.segment}>
-                  {formatTime(video.inPoint)} – {formatTime(video.outPoint)}
-                </span>
-              )}
+              <span className={styles.name} title={v.name}>{v.name}</span>
+              {v.inPoint != null && v.outPoint != null &&
+                <span className={styles.seg}>{fmt(v.inPoint)} – {fmt(v.outPoint)}</span>}
             </div>
-            <div className={styles.dragHandle}>⣿</div>
+            <span className={styles.drag}>⠿</span>
           </div>
         ))}
       </div>
     </div>
   );
-}
-
-function formatTime(s) {
-  if (!s && s !== 0) return '--:--';
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = Math.floor(s % 60);
-  return [h, m, sec].map(n => String(n).padStart(2, '0')).join(':');
 }
