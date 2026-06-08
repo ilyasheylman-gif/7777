@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #080b10;
+  --bg-surface: #0d1117;
+  --bg-panel: #111820;
+  --bg-card: #161d28;
+  --bg-hover: #1c2535;
+  --border: #1e2d40;
+  --border-bright: #2a3f5a;
+  --accent: #00c8ff;
+  --accent-dim: rgba(0, 200, 255, 0.15);
+  --accent-glow: rgba(0, 200, 255, 0.4);
+  --gold: #f5c842;
+  --gold-dim: rgba(245, 200, 66, 0.2);
+  --text-primary: #e8f0f8;
+  --text-secondary: #7a9bbf;
+  --text-dim: #3d5470;
+  --danger: #ff4466;
+  --success: #00e58a;
+  --in-point: #00e58a;
+  --out-point: #ff4466;
+  --selected-region: rgba(0, 200, 255, 0.18);
+  --unselected-dim: rgba(0, 0, 0, 0.6);
+  --current-bar: #f5c842;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --transition: 0.15s ease;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+select {
+  font-family: var(--font-mono);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+select:hover, select:focus {
+  border-color: var(--accent);
+}
